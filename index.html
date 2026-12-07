@@ -27,7 +27,67 @@ footer{color:var(--muted);font-size:.85rem;padding:8px 2px}.hidden{display:none!
 </head>
 <body>
 <header><div class="wrap"><h1>Dysarthria Differential Assessment</h1><p>Structured clinician-administered checklist for documenting motor-speech findings and comparing clinical profiles across dysarthria subtypes.</p></div></header>
-<main>
+<main>\n
+<style>
+#modeBar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+#modeBar button{border:1px solid #9db6c5;border-radius:9px;padding:10px 14px;background:#fff;color:#174f70;font-weight:650;cursor:pointer}
+#modeBar button.active{background:#174f70;color:#fff}
+#patientTool{display:none}
+.patient-question{border-top:1px solid var(--line);padding:14px 0}
+.patient-question:first-of-type{border-top:0}
+.patient-question p{font-weight:650;margin:0 0 9px}
+.patient-options{display:flex;gap:8px;flex-wrap:wrap}
+.patient-options label{display:flex;align-items:center;gap:5px;border:1px solid #d3dde4;border-radius:8px;padding:8px 10px;background:#fff;font-weight:500;font-size:.9rem}
+.patient-options input{accent-color:var(--blue)}
+.patient-intro{background:#edf5f8;border:1px solid #d4e4eb;border-radius:10px;padding:13px;margin-bottom:12px}
+.patient-only{display:none}
+html[lang="hi"] .patient-only.hi{display:inline}
+html:not([lang="hi"]) .patient-only.en{display:inline}
+html[lang="hi"] .patient-lang.hi{display:block}
+html:not([lang="hi"]) .patient-lang.en{display:block}
+.patient-lang{display:none}
+body.patient-mode main > :not(#modeBar):not(#patientTool){display:none!important}
+body.patient-mode #patientTool{display:block}
+body.patient-mode #modeBar{margin-bottom:16px}
+@media print{#modeBar{display:none!important}body.patient-mode main > :not(#patientTool){display:none!important}body.patient-mode #patientTool{display:block!important}}
+</style>
+<div id="modeBar" class="no-print" role="group" aria-label="Assessment type">
+<button type="button" id="clinicianMode" class="active"><span class="patient-only en">Clinician-administered</span><span class="patient-only hi">चिकित्सक द्वारा आकलन</span></button>
+<button type="button" id="patientMode"><span class="patient-only en">Patient-administered</span><span class="patient-only hi">रोगी द्वारा स्वयं भरा जाने वाला फॉर्म</span></button>
+</div>
+<section id="patientTool" class="card">
+<h2><span class="patient-only en">Patient Questionnaire: Your Speech and Communication</span><span class="patient-only hi">रोगी प्रश्नावली: आपकी वाणी और बातचीत</span></h2>
+<div class="patient-intro">
+<div class="patient-lang en">Please answer these questions yourself. There are no right or wrong answers. Think about your usual speech over the <strong>last two weeks</strong>. Choose the answer that best describes your experience. If you are unsure, choose “Not sure”. You may ask someone to read the questions aloud, but the answers should reflect your own experience.</div>
+<div class="patient-lang hi">कृपया इन प्रश्नों के उत्तर स्वयं दें। इसमें कोई सही या गलत उत्तर नहीं है। पिछले <strong>दो सप्ताह</strong> के दौरान अपनी सामान्य बोलचाल को ध्यान में रखें। अपने अनुभव के अनुसार सबसे उपयुक्त उत्तर चुनें। यदि आप निश्चित नहीं हैं, तो “पता नहीं” चुनें। कोई व्यक्ति प्रश्न पढ़ने में आपकी मदद कर सकता है, लेकिन उत्तर आपके अपने अनुभव पर आधारित होने चाहिए।</div>
+</div>
+<div class="grid">
+<div class="field"><label><span class="patient-only en">Patient code / ID (optional)</span><span class="patient-only hi">रोगी कोड / पहचान संख्या (वैकल्पिक)</span></label><input id="pPatientId" autocomplete="off"></div>
+<div class="field"><label><span class="patient-only en">Date</span><span class="patient-only hi">तिथि</span></label><input id="pDate" type="date"></div>
+<div class="field"><label><span class="patient-only en">Age (optional)</span><span class="patient-only hi">आयु (वैकल्पिक)</span></label><input id="pAge" type="number" min="0" max="120"></div>
+<div class="field"><label><span class="patient-only en">How long have you noticed these speech or voice difficulties?</span><span class="patient-only hi">आपको वाणी या आवाज़ से जुड़ी ये कठिनाइयाँ कब से महसूस हो रही हैं?</span></label>
+<select id="pDuration">
+<option value="">—</option>
+<option value="Less than 1 month">Less than 1 month / 1 महीने से कम</option>
+<option value="1–6 months">1–6 months / 1–6 महीने</option>
+<option value="6–12 months">6–12 months / 6–12 महीने</option>
+<option value="More than 1 year">More than 1 year / 1 वर्ष से अधिक</option>
+<option value="Not sure">Not sure / पता नहीं</option>
+</select></div>
+</div>
+<h3><span class="patient-only en">Please choose one answer for each question</span><span class="patient-only hi">कृपया प्रत्येक प्रश्न के लिए एक उत्तर चुनें</span></h3>
+<div id="patientQuestions"></div>
+<div class="field" style="margin-top:12px"><label><span class="patient-only en">When did you first notice a change in your speech or voice? (optional)</span><span class="patient-only hi">आपने अपनी वाणी या आवाज़ में बदलाव पहली बार कब महसूस किया? (वैकल्पिक)</span></label><textarea id="pOnset" placeholder=" "></textarea></div>
+<div class="field" style="margin-top:12px"><label><span class="patient-only en">Is there anything else you would like the clinician to know?</span><span class="patient-only hi">क्या आप चिकित्सक को कोई और बात बताना चाहते हैं?</span></label><textarea id="pOther"></textarea></div>
+<div class="actions no-print">
+<button class="btn" id="patientSave"> <span class="patient-only en">Review my answers</span><span class="patient-only hi">मेरे उत्तर देखें</span></button>
+<button class="btn secondary" id="patientPrint"><span class="patient-only en">Print / Save as PDF</span><span class="patient-only hi">प्रिंट / PDF के रूप में सेव करें</span></button>
+<button class="btn outline" id="patientExport"><span class="patient-only en">Download my answers</span><span class="patient-only hi">मेरे उत्तर डाउनलोड करें</span></button>
+</div>
+<div id="patientReview" class="notice hidden" aria-live="polite"></div>
+<p class="muted"><span class="patient-only en">This questionnaire records your experience. It does not diagnose a speech disorder or identify its cause. Please discuss your answers with a qualified speech-language pathologist or doctor.</span><span class="patient-only hi">यह प्रश्नावली आपके अनुभव को दर्ज करती है। यह किसी वाक् विकार का निदान या उसका कारण निर्धारित नहीं करती। कृपया अपने उत्तर किसी योग्य स्पीच-लैंग्वेज पैथोलॉजिस्ट या डॉक्टर से साझा करें।</span></p>
+</section>
+
 <div class="notice"><strong>Clinical-use notice.</strong> This is an educational and clinical decision-support prototype, not a validated diagnostic instrument. It does not establish a diagnosis, lesion site, or etiology. Interpret findings with case history, neurological examination, instrumental assessment when indicated, and clinical judgement. “Not assessed” must never be treated as “Absent.”</div>
 
 <section class="card">
@@ -376,4 +436,43 @@ switcher.addEventListener("click",e=>{const b=e.target.closest("button[data-lang
 new MutationObserver(records=>{if(!hindi)return;records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE)translateText(n);else if(n.nodeType===Node.ELEMENT_NODE)translateTree(n)}))}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-</body></html>
+
+<script>
+(function(){
+const patientItems=[
+["p1","Do people have difficulty understanding what you say?","क्या लोगों को आपकी बात समझने में कठिनाई होती है?"],
+["p2","Do you need to repeat words or sentences so that others can understand you?","क्या दूसरों को समझाने के लिए आपको शब्द या वाक्य दोबारा बोलने पड़ते हैं?"],
+["p3","Do people ask you to speak more slowly or more clearly?","क्या लोग आपसे धीरे या अधिक स्पष्ट बोलने के लिए कहते हैं?"],
+["p4","Does your speech sound unclear or different from how it used to sound?","क्या आपकी वाणी अस्पष्ट लगती है या पहले की तुलना में अलग सुनाई देती है?"],
+["p5","Is your voice sometimes too soft for others to hear easily?","क्या कभी आपकी आवाज़ इतनी धीमी होती है कि दूसरों को सुनने में कठिनाई होती है?"],
+["p6","Does speaking feel tiring or take more effort than before?","क्या बोलने में थकान होती है या पहले से अधिक मेहनत करनी पड़ती है?"],
+["p7","Do you run out of breath while speaking or need to stop often to take a breath?","क्या बोलते समय आपकी साँस फूलती है या साँस लेने के लिए बार-बार रुकना पड़ता है?"],
+["p8","Does your voice sound unusually rough, strained, breathy, or shaky?","क्या आपकी आवाज़ असामान्य रूप से खुरदरी, तनावपूर्ण, हवादार या काँपती हुई लगती है?"],
+["p9","Do some words or sounds come out differently or unclearly, even when you know what you want to say?","क्या कुछ शब्द या ध्वनियाँ अलग या अस्पष्ट निकलती हैं, जबकि आपको पता होता है कि क्या कहना है?"],
+["p10","Does your speech become more difficult when you are tired, stressed, or speaking for a long time?","क्या थकान, तनाव या लंबे समय तक बोलने पर आपकी वाणी अधिक कठिन हो जाती है?"],
+["p11","Do you notice unwanted movements of your face, mouth, tongue, or jaw while speaking?","क्या बोलते समय आप अपने चेहरे, मुँह, जीभ या जबड़े में अनचाही हलचल महसूस करते हैं?"],
+["p12","Do your speech or voice difficulties affect conversations, phone calls, work, studies, or social activities?","क्या वाणी या आवाज़ की कठिनाइयाँ बातचीत, फोन कॉल, काम, पढ़ाई या सामाजिक गतिविधियों को प्रभावित करती हैं?"]
+];
+const answers=[
+["Never","कभी नहीं"],["Sometimes","कभी-कभी"],["Often","अक्सर"],["Almost always","लगभग हमेशा"],["Not sure","पता नहीं"]
+];
+const qroot=document.getElementById("patientQuestions");
+patientItems.forEach(([id,en,hi],index)=>{
+ const box=document.createElement("div");box.className="patient-question";box.dataset.patientId=id;
+ const p=document.createElement("p");p.innerHTML='<span class="patient-only en"></span><span class="patient-only hi"></span>';
+ p.querySelector(".en").textContent=(index+1)+". "+en;p.querySelector(".hi").textContent=(index+1)+". "+hi;box.append(p);
+ const opts=document.createElement("div");opts.className="patient-options";
+ answers.forEach(([a,b])=>{const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name=id;input.value=a;label.append(input);const span=document.createElement("span");span.innerHTML='<span class="patient-only en"></span><span class="patient-only hi"></span>';span.querySelector(".en").textContent=a;span.querySelector(".hi").textContent=b;label.append(span);opts.append(label)});
+ box.append(opts);qroot.append(box);
+});
+const get=id=>document.getElementById(id).value;
+function collectPatient(){return {form:"Patient-administered speech and communication questionnaire",patient:{identifier:get("pPatientId"),date:get("pDate"),age:get("pAge"),duration:get("pDuration"),onset:get("pOnset"),additionalComments:get("pOther")},responses:patientItems.map(([id,en,hi])=>({id,questionEnglish:en,questionHindi:hi,response:document.querySelector('input[name="'+id+'"]:checked')?.value||"Not answered"})),responseOptions:answers.map(x=>x[0]),note:"Patient-reported information only. Not a validated diagnostic instrument. No subtype score or diagnosis is generated."}}
+function review(){const d=collectPatient(),answered=d.responses.filter(x=>x.response!=="Not answered").length;const box=document.getElementById("patientReview");box.classList.remove("hidden");box.textContent=document.documentElement.lang==="hi"?"आपने "+answered+" / "+patientItems.length+" प्रश्नों के उत्तर दिए हैं। आप चाहें तो शेष प्रश्नों के उत्तर भी दे सकते हैं। आपके उत्तर निदान नहीं करते; इन्हें चिकित्सक के साथ साझा करें।":"You have answered "+answered+" of "+patientItems.length+" questions. You may complete any unanswered questions. These answers do not provide a diagnosis; please discuss them with your clinician.";box.scrollIntoView({behavior:"smooth",block:"nearest"})}
+document.getElementById("patientSave").addEventListener("click",review);
+document.getElementById("patientPrint").addEventListener("click",()=>window.print());
+document.getElementById("patientExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(collectPatient(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="patient-speech-questionnaire.json";a.click();URL.revokeObjectURL(a.href)});
+document.getElementById("pDate").value=new Date().toISOString().slice(0,10);
+document.getElementById("clinicianMode").addEventListener("click",()=>{document.body.classList.remove("patient-mode");document.getElementById("clinicianMode").classList.add("active");document.getElementById("patientMode").classList.remove("active")});
+document.getElementById("patientMode").addEventListener("click",()=>{document.body.classList.add("patient-mode");document.getElementById("patientMode").classList.add("active");document.getElementById("clinicianMode").classList.remove("active");window.scrollTo({top:0,behavior:"smooth"})});
+})();
+</script>\n</body></html>
