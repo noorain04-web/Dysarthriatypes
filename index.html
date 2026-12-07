@@ -209,4 +209,107 @@ function analyse(){const data=collect(),scores=[];profiles.forEach(p=>{const ass
 el("analyse").addEventListener("click",analyse);el("print").addEventListener("click",()=>window.print());el("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(collect(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dysarthria-assessment.json";a.click();URL.revokeObjectURL(a.href)});
 el("date").value=new Date().toISOString().slice(0,10);
 </script>
+
+<style>
+.lang-switch{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
+.lang-switch button{border:1px solid #b8ccd8;border-radius:8px;padding:8px 13px;background:#fff;color:#174f70;font-weight:650;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:#174f70;color:#fff;border-color:#174f70}
+</style>
+<script>
+(function(){
+const translations = {
+"Dysarthria Differential Assessment":"डिसआर्थ्रिया विभेदक आकलन",
+"Structured clinician-administered checklist for documenting motor-speech findings and comparing clinical profiles across dysarthria subtypes.":"मोटर-स्पीच संबंधी निष्कर्षों को दर्ज करने और डिसआर्थ्रिया के उपप्रकारों के नैदानिक प्रोफाइल की तुलना के लिए संरचित चिकित्सक-प्रशासित चेकलिस्ट।",
+"Clinical-use notice.":"नैदानिक उपयोग संबंधी सूचना।",
+"This is an educational and clinical decision-support prototype, not a validated diagnostic instrument. It does not establish a diagnosis, lesion site, or etiology. Interpret findings with case history, neurological examination, instrumental assessment when indicated, and clinical judgement. “Not assessed” must never be treated as “Absent.”":"यह शैक्षणिक एवं नैदानिक निर्णय-सहायता हेतु प्रारूप है, मान्य निदान उपकरण नहीं। इससे निदान, घाव का स्थान या कारण निर्धारित नहीं होता। निष्कर्षों की व्याख्या केस हिस्ट्री, न्यूरोलॉजिकल परीक्षण, आवश्यकतानुसार उपकरण-आधारित आकलन और चिकित्सकीय विवेक के साथ करें। “आकलन नहीं किया गया” को कभी भी “अनुपस्थित” न मानें।",
+"1. Patient and assessment details":"1. रोगी एवं आकलन का विवरण",
+"Patient identifier":"रोगी पहचान संख्या",
+"Assessment date":"आकलन की तिथि",
+"Age":"आयु",
+"Gender (optional)":"लिंग (वैकल्पिक)",
+"Not recorded":"दर्ज नहीं",
+"Female":"महिला","Male":"पुरुष","Other / self-described":"अन्य / स्वयं-वर्णित","Prefer not to say":"बताना नहीं चाहते",
+"Examiner":"परीक्षक","Assessment setting":"आकलन का स्थान / परिवेश","Select":"चुनें",
+"Outpatient":"बाह्य रोगी","Inpatient":"अंतरंग रोगी","Rehabilitation":"पुनर्वास","Research":"अनुसंधान","Other":"अन्य",
+"Relevant case history":"प्रासंगिक केस हिस्ट्री",
+"Onset / course":"शुरुआत / रोग का क्रम","Sudden":"अचानक","Gradual":"धीरे-धीरे","Progressive":"बढ़ता हुआ","Fluctuating":"उतार-चढ़ाव वाला","Stable / residual":"स्थिर / अवशिष्ट","Unknown":"अज्ञात",
+"Known neurological diagnosis / event":"ज्ञात न्यूरोलॉजिकल निदान / घटना",
+"e.g., stroke, Parkinsonism, ALS, TBI, unknown":"जैसे स्ट्रोक, पार्किंसनिज़्म, ALS, TBI, अज्ञात",
+"Known lesion / imaging information":"ज्ञात घाव / इमेजिंग संबंधी जानकारी",
+"Relevant medication / treatment history":"प्रासंगिक दवा / उपचार इतिहास",
+"Other relevant history and patient-reported concerns":"अन्य प्रासंगिक इतिहास एवं रोगी द्वारा बताई गई समस्याएँ",
+"2. Neuromotor and oral mechanism observations":"2. न्यूरोमोटर एवं ओरल मेकैनिज़्म संबंधी अवलोकन",
+"Record observed examination findings. Do not infer a finding from the presumed diagnosis.":"परीक्षण में देखे गए निष्कर्ष दर्ज करें। संभावित निदान के आधार पर किसी निष्कर्ष का अनुमान न लगाएँ।",
+"3. Speech and voice checklist":"3. वाक् एवं आवाज़ चेकलिस्ट",
+"Rate each feature from direct observation/listening across appropriate tasks. Use Not assessed when the task was not completed or the feature could not be judged.":"उपयुक्त कार्यों के दौरान प्रत्यक्ष अवलोकन / सुनने के आधार पर प्रत्येक विशेषता का मूल्यांकन करें। कार्य पूरा न होने या विशेषता का निर्णय न हो पाने पर “आकलन नहीं किया गया” चुनें।",
+"Present":"उपस्थित","Absent":"अनुपस्थित","Not assessed":"आकलन नहीं किया गया",
+"Severity (optional)":"तीव्रता (वैकल्पिक)","Not rated":"रेटिंग नहीं दी गई","1 · Mild":"1 · हल्का","2 · Moderate":"2 · मध्यम","3 · Severe":"3 · गंभीर",
+"Examiner note (optional)":"परीक्षक की टिप्पणी (वैकल्पिक)",
+"General / shared speech findings":"सामान्य / साझा वाक् निष्कर्ष",
+"4. Speech tasks completed":"4. पूर्ण किए गए वाक् कार्य",
+"Task notes / examples of errors":"कार्य संबंधी टिप्पणियाँ / त्रुटियों के उदाहरण",
+"Document productions, consistency, task effects, and examples.":"उच्चारण, निरंतरता, कार्य के प्रभाव और उदाहरण दर्ज करें।",
+"5. Hyperkinetic movement profile (if suspected)":"5. हाइपरकाइनेटिक गति प्रोफाइल (यदि संदेह हो)",
+"Select only when supported by observation or neurological information. More than one pattern may be recorded.":"केवल तभी चुनें जब अवलोकन या न्यूरोलॉजिकल जानकारी से समर्थन मिलता हो। एक से अधिक पैटर्न दर्ज किए जा सकते हैं।",
+"Chorea / choreiform movements":"कोरिया / कोरिफॉर्म गतियाँ","Dystonia":"डिस्टोनिया","Tremor":"कंपन","Myoclonus":"मायोक्लोनस","Motor / vocal tics":"मोटर / वोकल टिक्स","Other / unclear":"अन्य / अस्पष्ट",
+"Movement pattern notes":"गति पैटर्न संबंधी टिप्पणियाँ",
+"6. Clinical impression and differential profile":"6. नैदानिक राय एवं विभेदक प्रोफाइल",
+"Overall perceived speech severity":"वाक् की समग्र अनुमानित तीव्रता",
+"Within functional limits / no clear dysarthria":"कार्यात्मक सीमा में / स्पष्ट डिसआर्थ्रिया नहीं",
+"Mild":"हल्का","Moderate":"मध्यम","Severe":"गंभीर","Profound":"अत्यंत गंभीर",
+"Clinician's provisional impression":"चिकित्सक की प्रारंभिक राय",
+"Document the leading hypothesis, supporting and conflicting findings, and differential considerations.":"प्रमुख परिकल्पना, समर्थन करने वाले एवं विरोधाभासी निष्कर्ष तथा विभेदक विचार दर्ज करें।",
+"Generate differential profile":"विभेदक प्रोफाइल तैयार करें","Print / Save as PDF":"प्रिंट / PDF के रूप में सेव करें","Export assessment JSON":"आकलन JSON निर्यात करें",
+"Descriptive profile concordance":"वर्णनात्मक प्रोफाइल अनुरूपता",
+"For each subtype, the figure shows the proportion of its mapped checklist features marked Present among those mapped features that were assessed. This is a transparent descriptive count only—not a probability, validated score, rank-ordered diagnosis, or diagnostic cutoff. Shared/nonspecific features are not used to differentiate subtypes.":"प्रत्येक उपप्रकार के लिए, चित्र उन मैप की गई चेकलिस्ट विशेषताओं में उपस्थित विशेषताओं का अनुपात दिखाता है जिनका आकलन किया गया। यह केवल पारदर्शी वर्णनात्मक गणना है—संभाव्यता, मान्य स्कोर, क्रमबद्ध निदान या निदान की सीमा नहीं। साझा / गैर-विशिष्ट विशेषताओं का उपयोग उपप्रकारों में अंतर करने के लिए नहीं किया जाता।",
+"Clinician-selected differential":"चिकित्सक द्वारा चुना गया विभेदक निदान",
+"Flaccid":"फ्लैसिड","Spastic":"स्पास्टिक","Unilateral upper motor neuron":"एकतरफा अपर मोटर न्यूरॉन","Ataxic":"एटैक्सिक","Hypokinetic":"हाइपोकाइनेटिक","Hyperkinetic":"हाइपरकाइनेटिक","Mixed":"मिश्रित","Undetermined / further assessment":"अनिर्धारित / आगे आकलन आवश्यक",
+"Rationale for final clinical impression":"अंतिम नैदानिक राय का आधार",
+"7. Sources and interpretation guidance":"7. स्रोत एवं व्याख्या संबंधी मार्गदर्शन",
+"How to interpret the profile":"प्रोफाइल की व्याख्या कैसे करें",
+"Imprecise consonants, harshness, reduced intelligibility, and other broad abnormalities may occur across several subtypes; they should not independently determine subtype.":"अस्पष्ट व्यंजन, कठोर आवाज़, कम बोधगम्यता और अन्य व्यापक असामान्यताएँ कई उपप्रकारों में हो सकती हैं; इनके आधार पर अकेले उपप्रकार निर्धारित न करें।",
+"Consider the pattern across respiration, phonation, resonance, articulation, prosody, oral mechanism, and neurological history.":"श्वसन, ध्वनि उत्पादन, अनुनाद, उच्चारण, प्रोसोडी, ओरल मेकैनिज़्म और न्यूरोलॉजिकल इतिहास के समग्र पैटर्न पर विचार करें।",
+"UUMN is commonly characterized by predominantly mild-to-moderate articulatory impairment, especially imprecise consonants and slowed AMRs; prosody and respiration are often relatively preserved.":"UUMN में सामान्यतः मुख्य रूप से हल्की से मध्यम उच्चारण संबंधी कठिनाई होती है, विशेषकर अस्पष्ट व्यंजन और धीमी AMR; प्रोसोडी एवं श्वसन अपेक्षाकृत सुरक्षित रह सकते हैं।",
+"Ataxic features should be interpreted in relation to timing/coordination, irregular breakdowns, distorted vowels, and excess/equal stress.":"एटैक्सिक विशेषताओं की व्याख्या समय-निर्धारण / समन्वय, अनियमित टूटन, विकृत स्वरों तथा अत्यधिक / समान बलाघात के संदर्भ में करें।",
+"Hypokinetic features should be interpreted alongside reduced movement amplitude/speed, rigidity, delayed initiation, and parkinsonian history.":"हाइपोकाइनेटिक विशेषताओं की व्याख्या गति की कम सीमा / गति, कठोरता, शुरुआत में विलंब और पार्किंसन संबंधी इतिहास के साथ करें।",
+"Hyperkinetic features require careful documentation of involuntary movement phenomenology and its variability across tasks.":"हाइपरकाइनेटिक विशेषताओं में अनैच्छिक गतियों के स्वरूप और विभिन्न कार्यों में उनकी परिवर्तनशीलता का सावधानीपूर्वक दस्तावेज़ीकरण आवश्यक है।",
+"Mixed dysarthria may combine any two or more subtype components. Do not restrict it to flaccid-spastic combinations.":"मिश्रित डिसआर्थ्रिया में किसी भी दो या अधिक उपप्रकारों के घटक शामिल हो सकते हैं। इसे केवल फ्लैसिड-स्पास्टिक संयोजन तक सीमित न रखें।",
+"Consider apraxia of speech, aphasia, dysphonia, structural abnormalities, hearing/language factors, and respiratory disease where relevant.":"जहाँ प्रासंगिक हो, वहाँ स्पीच एप्रेक्सिया, अफेज़िया, डिस्फोनिया, संरचनात्मक असामान्यताओं, श्रवण / भाषा संबंधी कारकों और श्वसन रोग पर भी विचार करें।",
+"Privacy: this browser-only prototype does not send assessment data to a server or save it automatically. Exported JSON and printed reports are controlled by the user. Avoid entering directly identifying information unless your local data-governance process permits it.":"गोपनीयता: यह ब्राउज़र-आधारित प्रारूप आकलन डेटा सर्वर पर नहीं भेजता और न ही स्वतः सेव करता है। JSON निर्यात और प्रिंट की गई रिपोर्ट उपयोगकर्ता के नियंत्रण में हैं। स्थानीय डेटा-प्रबंधन नीति की अनुमति के बिना सीधे पहचान बताने वाली जानकारी दर्ज न करें।",
+"Lower Motor Neuron / neuromuscular weakness pattern":"लोअर मोटर न्यूरॉन / न्यूरोमस्कुलर कमजोरी पैटर्न",
+"Lower motor neuron / neuromuscular weakness pattern":"लोअर मोटर न्यूरॉन / न्यूरोमस्कुलर कमजोरी पैटर्न",
+"Lower motor neuron / neuromuscular weakness pattern":"लोअर मोटर न्यूरॉन / न्यूरोमस्कुलर कमजोरी पैटर्न",
+"Lower motor neuron / neuromuscular weakness pattern":"लोअर मोटर न्यूरॉन / न्यूरोमस्कुलर कमजोरी पैटर्न",
+"Lower motor neuron / neuromuscular weakness pattern":"लोअर मोटर न्यूरॉन / न्यूरोमस्कुलर कमजोरी पैटर्न",
+"Lower motor neuron / neuromuscular weakness pattern":"लोअर मोटर न्यूरॉन / न्यूरोमस्कुलर कमजोरी पैटर्न",
+"Lower motor neuron / neuromuscular weakness pattern":"लोअर मोटर न्यूरॉन / न्यूरोमस्कुलर कमजोरी पैटर्न",
+"Lower motor neuron / neuromuscular weakness pattern":"लोअर मोटर न्यूरॉन / न्यूरोमस्कुलर कमजोरी पैटर्न"
+};
+const replacements=Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
+const originals=new WeakMap();
+let hindi=false;
+function translateText(node){
+ if(!originals.has(node)) originals.set(node,node.nodeValue);
+ const original=originals.get(node);
+ node.nodeValue=hindi?replacements.reduce((v,[en,hi])=>v.split(en).join(hi),original):original;
+}
+function translateTree(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let n;while(n=walker.nextNode())translateText(n);
+ root.querySelectorAll?.("input[placeholder],textarea[placeholder],input[aria-label],select[aria-label]").forEach(el=>{
+  ["placeholder","aria-label"].forEach(attr=>{const val=el.getAttribute(attr);if(val&&!el.dataset["orig"+attr])el.dataset["orig"+attr]=val;const original=el.dataset["orig"+attr];if(original)el.setAttribute(attr,hindi?replacements.reduce((v,[en,hi])=>v.split(en).join(hi),original):original)});
+ });
+}
+function setLanguage(next){
+ hindi=next;document.documentElement.lang=hindi?"hi":"en";
+ translateTree(document.body);
+ document.querySelectorAll(".lang-switch button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===(hindi?"hi":"en"))));
+}
+const switcher=document.createElement("div");switcher.className="lang-switch no-print";
+switcher.innerHTML='<button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>';
+document.querySelector("header .wrap").append(switcher);
+switcher.addEventListener("click",e=>{const b=e.target.closest("button[data-lang]");if(b)setLanguage(b.dataset.lang==="hi")});
+new MutationObserver(records=>{if(!hindi)return;records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE)translateText(n);else if(n.nodeType===Node.ELEMENT_NODE)translateTree(n)}))}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
