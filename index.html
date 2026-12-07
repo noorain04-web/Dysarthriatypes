@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b55">
+<title>Dysarthria Differential Assessment</title>
+<style>
+:root{--ink:#172b3a;--muted:#5b6c79;--line:#d9e2e8;--bg:#f3f6f8;--panel:#fff;--blue:#174f70;--pale:#eaf2f6;--green:#e8f3ed;--amber:#fff4df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#123b55,#1c6680);color:#fff;padding:28px 18px}header .wrap,main{max-width:1120px;margin:auto}h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.15;margin:0 0 8px}header p{margin:0;max-width:850px;color:#e5f0f5}
+main{padding:20px 14px 60px}.notice{background:#fff7e8;border:1px solid #ecd7aa;border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px;box-shadow:0 2px 8px #16344a0a}
+h2{font-size:1.2rem;margin:0 0 12px}h3{font-size:1rem;margin:18px 0 8px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label,.field>span{display:block;font-size:.86rem;font-weight:650;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd7df;border-radius:8px;padding:10px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}
+.item{border-top:1px solid var(--line);padding:13px 0}.item:first-of-type{border-top:0}.item-title{font-weight:650;margin-bottom:8px}.item small{display:block;color:var(--muted);margin-top:3px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:end}
+.choice{display:flex;flex-wrap:wrap;gap:6px}.choice label{display:flex;align-items:center;gap:5px;border:1px solid #d3dde4;border-radius:8px;padding:6px 9px;font-size:.86rem;font-weight:500;background:#fff}.choice input{accent-color:var(--blue)}
+.severity select,.note input{width:100%;padding:8px;border:1px solid #cbd7df;border-radius:8px;background:white}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.btn{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}.btn.secondary{background:#e5edf2;color:#17384c}.btn.outline{background:white;color:var(--blue);border:1px solid #9db6c5}
+.muted{color:var(--muted);font-size:.9rem}.tag{display:inline-block;background:var(--pale);color:#174f70;border-radius:20px;padding:3px 9px;font-size:.78rem;font-weight:650}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.profile{border:1px solid var(--line);border-radius:10px;padding:12px}.profile strong{display:block}.bar{height:8px;border-radius:10px;background:#e7edf1;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#2e7894}.profile p{margin:4px 0;font-size:.86rem;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:9px 0}summary{font-weight:650;cursor:pointer}
+footer{color:var(--muted);font-size:.85rem;padding:8px 2px}.hidden{display:none!important}
+@media(max-width:700px){.grid,.results{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.card{padding:14px}.item{padding:14px 0}header{padding:24px 16px}}
+@media print{body{background:#fff}header{background:#fff;color:#000;padding:0 0 15px}header p{color:#333}.card{box-shadow:none;break-inside:avoid}.actions,.no-print{display:none!important}main{padding:0}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Dysarthria Differential Assessment</h1><p>Structured clinician-administered checklist for documenting motor-speech findings and comparing clinical profiles across dysarthria subtypes.</p></div></header>
+<main>
+<div class="notice"><strong>Clinical-use notice.</strong> This is an educational and clinical decision-support prototype, not a validated diagnostic instrument. It does not establish a diagnosis, lesion site, or etiology. Interpret findings with case history, neurological examination, instrumental assessment when indicated, and clinical judgement. “Not assessed” must never be treated as “Absent.”</div>
+
+<section class="card">
+<h2>1. Patient and assessment details</h2>
+<div class="grid">
+<div class="field"><label for="patient">Patient identifier</label><input id="patient" autocomplete="off"></div>
+<div class="field"><label for="date">Assessment date</label><input id="date" type="date"></div>
+<div class="field"><label for="age">Age</label><input id="age" type="number" min="0" max="120"></div>
+<div class="field"><label for="gender">Gender (optional)</label><select id="gender"><option value="">Not recorded</option><option>Female</option><option>Male</option><option>Other / self-described</option><option>Prefer not to say</option></select></div>
+<div class="field"><label for="clinician">Examiner</label><input id="clinician"></div>
+<div class="field"><label for="setting">Assessment setting</label><select id="setting"><option value="">Select</option><option>Outpatient</option><option>Inpatient</option><option>Rehabilitation</option><option>Research</option><option>Other</option></select></div>
+</div>
+<h3>Relevant case history</h3>
+<div class="grid">
+<div class="field"><label for="onset">Onset / course</label><select id="onset"><option value="">Not recorded</option><option>Sudden</option><option>Gradual</option><option>Progressive</option><option>Fluctuating</option><option>Stable / residual</option><option>Unknown</option></select></div>
+<div class="field"><label for="neuro">Known neurological diagnosis / event</label><input id="neuro" placeholder="e.g., stroke, Parkinsonism, ALS, TBI, unknown"></div>
+<div class="field"><label for="lesion">Known lesion / imaging information</label><input id="lesion"></div>
+<div class="field"><label for="medication">Relevant medication / treatment history</label><input id="medication"></div>
+</div>
+<div class="field" style="margin-top:12px"><label for="history">Other relevant history and patient-reported concerns</label><textarea id="history"></textarea></div>
+</section>
+
+<section class="card">
+<h2>2. Neuromotor and oral mechanism observations</h2>
+<p class="muted">Record observed examination findings. Do not infer a finding from the presumed diagnosis.</p>
+<div id="neuroItems"></div>
+</section>
+
+<section class="card">
+<h2>3. Speech and voice checklist</h2>
+<p class="muted">Rate each feature from direct observation/listening across appropriate tasks. Use Not assessed when the task was not completed or the feature could not be judged.</p>
+<div id="speechItems"></div>
+</section>
+
+<section class="card">
+<h2>4. Speech tasks completed</h2>
+<div id="taskItems"></div>
+<div class="field" style="margin-top:12px"><label for="tasknotes">Task notes / examples of errors</label><textarea id="tasknotes" placeholder="Document productions, consistency, task effects, and examples."></textarea></div>
+</section>
+
+<section class="card">
+<h2>5. Hyperkinetic movement profile (if suspected)</h2>
+<p class="muted">Select only when supported by observation or neurological information. More than one pattern may be recorded.</p>
+<div class="choice" id="movementTypes">
+<label><input type="checkbox" value="Chorea"> Chorea / choreiform movements</label>
+<label><input type="checkbox" value="Dystonia"> Dystonia</label>
+<label><input type="checkbox" value="Tremor"> Tremor</label>
+<label><input type="checkbox" value="Myoclonus"> Myoclonus</label>
+<label><input type="checkbox" value="Tics"> Motor / vocal tics</label>
+<label><input type="checkbox" value="Other"> Other / unclear</label>
+</div>
+<div class="field" style="margin-top:12px"><label for="movementNotes">Movement pattern notes</label><textarea id="movementNotes"></textarea></div>
+</section>
+
+<section class="card">
+<h2>6. Clinical impression and differential profile</h2>
+<div class="field"><label for="severity">Overall perceived speech severity</label><select id="severity"><option value="">Not rated</option><option>Within functional limits / no clear dysarthria</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Profound</option></select></div>
+<div class="field" style="margin-top:12px"><label for="impression">Clinician's provisional impression</label><textarea id="impression" placeholder="Document the leading hypothesis, supporting and conflicting findings, and differential considerations."></textarea></div>
+<div class="actions no-print"><button class="btn" id="analyse">Generate differential profile</button><button class="btn secondary" id="print">Print / Save as PDF</button><button class="btn outline" id="export">Export assessment JSON</button></div>
+<div id="results" class="hidden" aria-live="polite">
+<h3>Descriptive profile concordance</h3>
+<p class="muted">For each subtype, the figure shows the proportion of its mapped checklist features marked Present among those mapped features that were assessed. This is a transparent descriptive count only—not a probability, validated score, rank-ordered diagnosis, or diagnostic cutoff. Shared/nonspecific features are not used to differentiate subtypes.</p>
+<div class="results" id="profileResults"></div>
+<div id="mixedNote" class="notice hidden" style="margin-top:14px"></div>
+<h3>Clinician-selected differential</h3>
+<div class="choice" id="finalTypes">
+<label><input type="checkbox" value="Flaccid"> Flaccid</label>
+<label><input type="checkbox" value="Spastic"> Spastic</label>
+<label><input type="checkbox" value="UUMN"> Unilateral upper motor neuron</label>
+<label><input type="checkbox" value="Ataxic"> Ataxic</label>
+<label><input type="checkbox" value="Hypokinetic"> Hypokinetic</label>
+<label><input type="checkbox" value="Hyperkinetic"> Hyperkinetic</label>
+<label><input type="checkbox" value="Mixed"> Mixed</label>
+<label><input type="checkbox" value="Undetermined"> Undetermined / further assessment</label>
+</div>
+<div class="field" style="margin-top:12px"><label for="rationale">Rationale for final clinical impression</label><textarea id="rationale"></textarea></div>
+</div>
+</section>
+
+<section class="card">
+<h2>7. Sources and interpretation guidance</h2>
+<details open><summary>How to interpret the profile</summary>
+<ul>
+<li>Imprecise consonants, harshness, reduced intelligibility, and other broad abnormalities may occur across several subtypes; they should not independently determine subtype.</li>
+<li>Consider the pattern across respiration, phonation, resonance, articulation, prosody, oral mechanism, and neurological history.</li>
+<li>UUMN is commonly characterized by predominantly mild-to-moderate articulatory impairment, especially imprecise consonants and slowed AMRs; prosody and respiration are often relatively preserved.</li>
+<li>Ataxic features should be interpreted in relation to timing/coordination, irregular breakdowns, distorted vowels, and excess/equal stress.</li>
+<li>Hypokinetic features should be interpreted alongside reduced movement amplitude/speed, rigidity, delayed initiation, and parkinsonian history.</li>
+<li>Hyperkinetic features require careful documentation of involuntary movement phenomenology and its variability across tasks.</li>
+<li>Mixed dysarthria may combine any two or more subtype components. Do not restrict it to flaccid-spastic combinations.</li>
+<li>Consider apraxia of speech, aphasia, dysphonia, structural abnormalities, hearing/language factors, and respiratory disease where relevant.</li>
+</ul></details>
+<p class="muted">Primary source framework: Duffy, J. R. <em>Motor Speech Disorders: Diagnosis and Treatment</em> (3rd ed.), chapters on evaluation and the dysarthrias. Differential speech dimensions: Darley, Aronson &amp; Brown (1969), “Differential diagnostic patterns of dysarthria.” Structured perceptual dimensions and definitions: Nilsson et al. (2015), supplementary Appendix 1, “Perceptual assessment of dysarthria.”</p>
+<p class="muted">This prototype is not a reproduction of a proprietary standardized test. It is an original structured checklist informed by the cited clinical literature. Validate content, reliability, scoring, and clinical utility before research or routine diagnostic use.</p>
+</section>
+<footer>Privacy: this browser-only prototype does not send assessment data to a server or save it automatically. Exported JSON and printed reports are controlled by the user. Avoid entering directly identifying information unless your local data-governance process permits it.</footer>
+</main>
+<script>
+const neuro = [
+["n1","Reduced muscle tone / flaccidity in oral-facial structures","Flaccid"],
+["n2","Visible atrophy or fasciculations of tongue / oral musculature","Flaccid"],
+["n3","Weakness affecting lips, tongue, palate, jaw, or laryngeal function","Flaccid"],
+["n4","Reduced or absent relevant oral reflexes / reduced gag response (if examined)","Flaccid"],
+["n5","Increased tone / spasticity in speech musculature","Spastic"],
+["n6","Brisk / hyperactive oral reflexes or pathological oral reflexes (if examined)","Spastic"],
+["n7","Bilateral upper motor neuron signs affecting speech musculature","Spastic"],
+["n8","Predominantly unilateral lower facial or tongue weakness","UUMN"],
+["n9","Other unilateral upper motor neuron signs / known unilateral lesion","UUMN"],
+["n10","Reduced range / speed of voluntary movement with rigidity","Hypokinetic"],
+["n11","Delayed initiation or difficulty starting voluntary movement","Hypokinetic"],
+["n12","Resting tremor / reduced facial animation (masked facies)","Hypokinetic"],
+["n13","Incoordination / dysmetria / impaired timing or force of movement","Ataxic"],
+["n14","Involuntary movements involving face, jaw, tongue, palate, larynx, or respiration","Hyperkinetic"]
+];
+const speech = [
+["s1","Continuous breathy voice quality","Flaccid"],
+["s2","Hypernasality and/or audible nasal emission on oral pressure sounds","Flaccid"],
+["s3","Short phrases / reduced breath support associated with weakness","Flaccid"],
+["s4","Audible inspiration or weak respiratory-phonatory support","Flaccid"],
+["s5","Strained-strangled voice quality","Spastic"],
+["s6","Monopitch and monoloudness / reduced variation in pitch and loudness","Spastic"],
+["s7","Reduced stress with slow, effortful speech","Spastic"],
+["s8","Slow rate and imprecise articulation in connected speech","Spastic"],
+["s9","Imprecise consonants are the predominant speech deficit","UUMN"],
+["s10","Slow alternating motion rates (e.g., /pa/, /ta/, /ka/)","UUMN"],
+["s11","Mild harsh voice may accompany the articulation deficit","UUMN"],
+["s12","Prosody and respiratory support are relatively preserved compared with articulation","UUMN"],
+["s13","Irregular articulatory breakdowns, especially in longer / multisyllabic utterances","Ataxic"],
+["s14","Distorted vowels","Ataxic"],
+["s15","Excess and equal stress / syllable-by-syllable or scanning quality","Ataxic"],
+["s16","Variable rate, prolonged phonemes, or irregular AMR performance","Ataxic"],
+["s17","Reduced loudness","Hypokinetic"],
+["s18","Short rushes of speech / increased rate in segments","Hypokinetic"],
+["s19","Reduced pitch and loudness variation (monotony)","Hypokinetic"],
+["s20","Reduced stress and/or reduced phrase length","Hypokinetic"],
+["s21","Voice tremor or rhythmic vocal instability","Hyperkinetic"],
+["s22","Intermittent voice stoppages or unpredictable phonatory breaks","Hyperkinetic"],
+["s23","Variable loudness / rate with inappropriate pauses or prolonged intervals","Hyperkinetic"],
+["s24","Prolonged phonemes or irregular articulatory breakdowns associated with involuntary movements","Hyperkinetic"],
+["s25","Intermittent breathy, strained, or harsh voice quality that varies across utterances","Hyperkinetic"],
+["s26","Intermittent hypernasality / hyponasality linked to involuntary movement","Hyperkinetic"],
+["s27","Sudden involuntary inhalations / exhalations disrupting speech","Hyperkinetic"],
+["s28","Imprecise consonants","Shared"],
+["s29","Harsh voice quality","Shared"],
+["s30","Reduced intelligibility","Shared"],
+["s31","Abnormal speech rate (without a clear subtype-specific pattern)","Shared"],
+["s32","Short phrases (without a clear subtype-specific pattern)","Shared"]
+];
+const tasks = [
+["t1","Case history and review of relevant medical / neurological records"],
+["t2","Oral-facial structures at rest and during movement"],
+["t3","Sustained vowel /a/ (voice quality, pitch, loudness, stability)"],
+["t4","Alternating motion rates: /pa/, /ta/, /ka/"],
+["t5","Sequential motion rate: /pataka/"],
+["t6","Word and sentence repetition / reading passage"],
+["t7","Connected speech / spontaneous conversation"],
+["t8","Stress, intonation, and rate in structured sentences"],
+["t9","Respiratory-phonatory coordination / phrase length"],
+["t10","Resonance assessment on oral and nasal contexts"],
+["t11","Limb / gait / coordination / involuntary movement observation (as appropriate)"],
+["t12","Instrumental assessment, if clinically indicated"]
+];
+const profiles = [
+{name:"Flaccid",key:"Flaccid",desc:"Lower motor neuron / neuromuscular weakness pattern",ids:["n1","n2","n3","n4","s1","s2","s3","s4"]},
+{name:"Spastic",key:"Spastic",desc:"Bilateral upper motor neuron pattern",ids:["n5","n6","n7","s5","s6","s7","s8"]},
+{name:"Unilateral upper motor neuron (UUMN)",key:"UUMN",desc:"Predominantly articulatory, often mild-to-moderate pattern",ids:["n8","n9","s9","s10","s11","s12"]},
+{name:"Ataxic",key:"Ataxic",desc:"Coordination, timing, force, and prosodic pattern",ids:["n13","s13","s14","s15","s16"]},
+{name:"Hypokinetic",key:"Hypokinetic",desc:"Reduced movement amplitude / speed and parkinsonian pattern",ids:["n10","n11","n12","s17","s18","s19","s20"]},
+{name:"Hyperkinetic",key:"Hyperkinetic",desc:"Involuntary movement-related, variable speech pattern",ids:["n14","s21","s22","s23","s24","s25","s26","s27"]}
+];
+const allItems=[...neuro.map(x=>({id:x[0],label:x[1],domain:"Neuromotor",tag:x[2]})),...speech.map(x=>({id:x[0],label:x[1],domain:"Speech",tag:x[2]}))];
+const el=id=>document.getElementById(id);
+function renderChecklist(target,items){const root=el(target);let last="";items.forEach(([id,label,tag])=>{if(tag!==last){last=tag;const h=document.createElement("h3");h.textContent=tag==="Shared"?"General / shared speech findings":tag;root.append(h)}const wrap=document.createElement("div");wrap.className="item";wrap.innerHTML='<div class="item-title"></div><div class="controls"><div class="choice status"></div><div class="severity"><span class="muted">Severity (optional)</span><select aria-label="Severity"><option value="">Not rated</option><option value="1">1 · Mild</option><option value="2">2 · Moderate</option><option value="3">3 · Severe</option></select></div><div class="note"><span class="muted">Examiner note (optional)</span><input aria-label="Examiner note"></div></div>';wrap.querySelector(".item-title").textContent=label;const c=wrap.querySelector(".status");["Present","Absent","Not assessed"].forEach((v,i)=>{const l=document.createElement("label"),r=document.createElement("input");r.type="radio";r.name=id;r.value=v;if(i===2)r.checked=true;l.append(r,document.createTextNode(v));c.append(l)});wrap.dataset.id=id;root.append(wrap)})}
+renderChecklist("neuroItems",neuro);renderChecklist("speechItems",speech);
+tasks.forEach(([id,label])=>{const l=document.createElement("label");l.style.display="block";l.style.margin="8px 0";l.innerHTML='<input type="checkbox" style="accent-color:#174f70;margin-right:8px">';l.append(document.createTextNode(label));l.dataset.id=id;el("taskItems").append(l)});
+function getItem(id){const node=document.querySelector('[data-id="'+id+'"]');return {status:node?.querySelector('input[type=radio]:checked')?.value||"Not assessed",severity:node?.querySelector("select")?.value||"",note:node?.querySelector(".note input")?.value||""}}
+function collect(){const findings={};allItems.forEach(x=>findings[x.id]={...getItem(x.id),label:x.label,domain:x.domain});return {patient:{identifier:el("patient").value,date:el("date").value,age:el("age").value,gender:el("gender").value,examiner:el("clinician").value,setting:el("setting").value,onset:el("onset").value,neurologicalDiagnosis:el("neuro").value,lesion:el("lesion").value,medication:el("medication").value,history:el("history").value},findings,tasks:tasks.map(([id,label])=>({id,label,completed:!!document.querySelector('[data-id="'+id+'"] input')?.checked})),hyperkineticMovementTypes:[...el("movementTypes").querySelectorAll("input:checked")].map(x=>x.value),movementNotes:el("movementNotes").value,overallSeverity:el("severity").value,provisionalImpression:el("impression").value,taskNotes:el("tasknotes").value,finalDifferential:[...el("finalTypes").querySelectorAll("input:checked")].map(x=>x.value),rationale:el("rationale").value}}
+function analyse(){const data=collect(),scores=[];profiles.forEach(p=>{const assessed=p.ids.filter(id=>data.findings[id].status!=="Not assessed");const present=assessed.filter(id=>data.findings[id].status==="Present");scores.push({...p,assessed:assessed.length,present:present.length,percent:assessed.length?Math.round(present.length/assessed.length*100):null,positive:present.map(id=>data.findings[id].label)})});const root=el("profileResults");root.innerHTML="";scores.forEach(s=>{const d=document.createElement("div");d.className="profile";const pct=s.percent===null?0:s.percent;d.innerHTML='<strong></strong><span class="tag"></span><div class="bar"><i></i></div><p></p><p></p>';d.querySelector("strong").textContent=s.name;d.querySelector(".tag").textContent=s.percent===null?"No mapped items assessed":s.present+" / "+s.assessed+" assessed features present";d.querySelector(".bar i").style.width=pct+"%";d.querySelectorAll("p")[0].textContent=s.desc;d.querySelectorAll("p")[1].textContent=s.positive.length?"Present: "+s.positive.join("; "):"No mapped features marked Present.";root.append(d)});const supported=scores.filter(s=>s.present>0).map(s=>s.key);const note=el("mixedNote");note.classList.toggle("hidden",supported.length<2);if(supported.length>=2)note.textContent="Findings are marked Present in more than one subtype profile ("+supported.join(", ")+"). Consider whether a mixed dysarthria or overlapping / nonspecific findings are present. This is a prompt for clinician review, not an automatic mixed diagnosis.";el("results").classList.remove("hidden");el("results").scrollIntoView({behavior:"smooth",block:"start"})}
+el("analyse").addEventListener("click",analyse);el("print").addEventListener("click",()=>window.print());el("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(collect(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dysarthria-assessment.json";a.click();URL.revokeObjectURL(a.href)});
+el("date").value=new Date().toISOString().slice(0,10);
+</script>
+</body></html>
