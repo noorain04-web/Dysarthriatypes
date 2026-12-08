@@ -192,54 +192,21 @@ body.patient-mode #modeBar{margin-bottom:16px}
 </main>
 <script>
 const neuro = [
-["n1","Reduced muscle tone / flaccidity in oral-facial structures","Flaccid"],
-["n2","Visible atrophy or fasciculations of tongue / oral musculature","Flaccid"],
-["n3","Weakness affecting lips, tongue, palate, jaw, or laryngeal function","Flaccid"],
-["n4","Reduced or absent relevant oral reflexes / reduced gag response (if examined)","Flaccid"],
-["n5","Increased tone / spasticity in speech musculature","Spastic"],
-["n6","Brisk / hyperactive oral reflexes or pathological oral reflexes (if examined)","Spastic"],
-["n7","Bilateral upper motor neuron signs affecting speech musculature","Spastic"],
-["n8","Predominantly unilateral lower facial or tongue weakness","UUMN"],
-["n9","Other unilateral upper motor neuron signs / known unilateral lesion","UUMN"],
-["n10","Reduced range / speed of voluntary movement with rigidity","Hypokinetic"],
-["n11","Delayed initiation or difficulty starting voluntary movement","Hypokinetic"],
-["n12","Resting tremor / reduced facial animation (masked facies)","Hypokinetic"],
-["n13","Incoordination / dysmetria / impaired timing or force of movement","Ataxic"],
-["n14","Involuntary movements involving face, jaw, tongue, palate, larynx, or respiration","Hyperkinetic"]
+["n1","Reduced muscle tone / flaccidity in oral-facial structures","Flaccid"],["n2","Visible atrophy or fasciculations of tongue / oral musculature","Flaccid"],["n3","Weakness affecting lips, tongue, palate, jaw, or laryngeal function","Flaccid"],["n4","Reduced or absent relevant oral reflexes / reduced gag response (if examined)","Flaccid"],["n15","Objective weakness that increases with repeated movement and improves after rest (if tested)","Flaccid"],
+["n5","Increased tone / spasticity in speech musculature","Spastic"],["n6","Brisk / hyperactive oral reflexes or pathological oral reflexes (if examined)","Spastic"],["n7","Bilateral upper motor neuron signs affecting speech musculature","Spastic"],["n16","Emotional / pseudobulbar affective lability associated with bilateral UMN signs (if present)","Spastic"],
+["n8","Predominantly unilateral lower facial or tongue weakness","UUMN"],["n9","Other unilateral upper motor neuron signs / known unilateral lesion","UUMN"],["n17","Unilateral lingual weakness without corresponding atrophy or fasciculations","UUMN"],
+["n10","Reduced range / speed of voluntary movement with rigidity","Hypokinetic"],["n11","Delayed initiation or difficulty starting voluntary movement","Hypokinetic"],["n12","Resting tremor / reduced facial animation (masked facies)","Hypokinetic"],["n18","Reduced amplitude of repetitive oral movements / progressive reduction in movement size","Hypokinetic"],
+["n13","Incoordination / dysmetria / impaired timing or force of movement","Ataxic"],["n19","Irregular timing or rhythm during repeated oral movements (AMRs / SMRs)","Ataxic"],
+["n14","Involuntary movements involving face, jaw, tongue, palate, larynx, or respiration","Hyperkinetic"],["n20","Observed chorea, dystonia, myoclonus, tic, or tremor affecting speech structures","Hyperkinetic"]
 ];
 const speech = [
-["s1","Continuous breathy voice quality","Flaccid"],
-["s2","Hypernasality and/or audible nasal emission on oral pressure sounds","Flaccid"],
-["s3","Short phrases / reduced breath support associated with weakness","Flaccid"],
-["s4","Audible inspiration or weak respiratory-phonatory support","Flaccid"],
-["s5","Strained-strangled voice quality","Spastic"],
-["s6","Monopitch and monoloudness / reduced variation in pitch and loudness","Spastic"],
-["s7","Reduced stress with slow, effortful speech","Spastic"],
-["s8","Slow rate and imprecise articulation in connected speech","Spastic"],
-["s9","Imprecise consonants are the predominant speech deficit","UUMN"],
-["s10","Slow alternating motion rates (e.g., /pa/, /ta/, /ka/)","UUMN"],
-["s11","Mild harsh voice may accompany the articulation deficit","UUMN"],
-["s12","Prosody and respiratory support are relatively preserved compared with articulation","UUMN"],
-["s13","Irregular articulatory breakdowns, especially in longer / multisyllabic utterances","Ataxic"],
-["s14","Distorted vowels","Ataxic"],
-["s15","Excess and equal stress / syllable-by-syllable or scanning quality","Ataxic"],
-["s16","Variable rate, prolonged phonemes, or irregular AMR performance","Ataxic"],
-["s17","Reduced loudness","Hypokinetic"],
-["s18","Short rushes of speech / increased rate in segments","Hypokinetic"],
-["s19","Reduced pitch and loudness variation (monotony)","Hypokinetic"],
-["s20","Reduced stress and/or reduced phrase length","Hypokinetic"],
-["s21","Voice tremor or rhythmic vocal instability","Hyperkinetic"],
-["s22","Intermittent voice stoppages or unpredictable phonatory breaks","Hyperkinetic"],
-["s23","Variable loudness / rate with inappropriate pauses or prolonged intervals","Hyperkinetic"],
-["s24","Prolonged phonemes or irregular articulatory breakdowns associated with involuntary movements","Hyperkinetic"],
-["s25","Intermittent breathy, strained, or harsh voice quality that varies across utterances","Hyperkinetic"],
-["s26","Intermittent hypernasality / hyponasality linked to involuntary movement","Hyperkinetic"],
-["s27","Sudden involuntary inhalations / exhalations disrupting speech","Hyperkinetic"],
-["s28","Imprecise consonants","Shared"],
-["s29","Harsh voice quality","Shared"],
-["s30","Reduced intelligibility","Shared"],
-["s31","Abnormal speech rate (without a clear subtype-specific pattern)","Shared"],
-["s32","Short phrases (without a clear subtype-specific pattern)","Shared"]
+["s1","Continuous breathy voice quality","Flaccid"],["s2","Hypernasality and/or audible nasal emission on oral pressure sounds","Flaccid"],["s3","Short phrases / reduced breath support associated with weakness","Flaccid"],["s4","Audible inspiration or weak respiratory-phonatory support","Flaccid"],["s33","Deterioration with repeated speech, with recovery after rest","Flaccid"],
+["s5","Strained-strangled / harsh voice quality","Spastic"],["s6","Monopitch and monoloudness / reduced variation in pitch and loudness","Spastic"],["s7","Reduced stress with slow, effortful speech","Spastic"],["s8","Slow rate and imprecise articulation in connected speech","Spastic"],["s34","Pitch breaks / strained phonation with slow, regular AMR pattern","Spastic"],
+["s9","Imprecise consonants are the predominant speech deficit","UUMN"],["s10","Slow alternating motion rates (e.g., /pa/, /ta/, /ka/)","UUMN"],["s11","Mild harsh voice may accompany the articulation deficit","UUMN"],["s12","Prosody and respiratory support relatively preserved compared with articulation","UUMN"],["s35","Predominantly unilateral articulatory weakness / imprecision with other subsystems relatively preserved","UUMN"],
+["s13","Irregular articulatory breakdowns, especially in longer / multisyllabic utterances","Ataxic"],["s14","Distorted vowels","Ataxic"],["s15","Excess and equal stress / syllable-by-syllable or scanning quality","Ataxic"],["s16","Variable rate, prolonged phonemes, or irregular AMR / SMR performance","Ataxic"],["s36","Excessive or inappropriate variation in loudness across speech","Ataxic"],
+["s17","Reduced loudness","Hypokinetic"],["s18","Short rushes of speech / increased rate in segments","Hypokinetic"],["s19","Reduced pitch and loudness variation (monotony)","Hypokinetic"],["s20","Reduced stress and/or reduced phrase length","Hypokinetic"],["s37","Progressive loudness decay within an utterance or conversation","Hypokinetic"],["s38","Inappropriate pauses / silences or delayed initiation of speech","Hypokinetic"],["s39","Rapid, blurred articulatory sequences / accelerated AMRs","Hypokinetic"],
+["s21","Voice tremor or rhythmic vocal instability","Hyperkinetic"],["s22","Intermittent voice stoppages, phonatory arrests, or unpredictable breaks","Hyperkinetic"],["s23","Variable loudness / rate with inappropriate pauses or prolonged intervals","Hyperkinetic"],["s24","Prolonged phonemes or irregular articulatory breakdowns associated with involuntary movements","Hyperkinetic"],["s25","Intermittent breathy, strained, or harsh voice quality varying across utterances","Hyperkinetic"],["s26","Intermittent hypernasality / hyponasality linked to involuntary movement","Hyperkinetic"],["s27","Sudden involuntary inhalations / exhalations disrupting speech","Hyperkinetic"],["s40","Brief involuntary vocalizations / transient aphonic or breathy segments linked to observed movements","Hyperkinetic"],
+["s28","Imprecise consonants","Shared"],["s29","Harsh voice quality","Shared"],["s30","Reduced intelligibility","Shared"],["s31","Abnormal speech rate without a clear subtype-specific pattern","Shared"],["s32","Short phrases without a clear subtype-specific pattern","Shared"]
 ];
 const tasks = [
 ["t1","Case history and review of relevant medical / neurological records"],
@@ -256,12 +223,12 @@ const tasks = [
 ["t12","Instrumental assessment, if clinically indicated"]
 ];
 const profiles = [
-{name:"Flaccid",key:"Flaccid",desc:"Lower motor neuron / neuromuscular weakness pattern",ids:["n1","n2","n3","n4","s1","s2","s3","s4"]},
-{name:"Spastic",key:"Spastic",desc:"Bilateral upper motor neuron pattern",ids:["n5","n6","n7","s5","s6","s7","s8"]},
-{name:"Unilateral upper motor neuron (UUMN)",key:"UUMN",desc:"Predominantly articulatory, often mild-to-moderate pattern",ids:["n8","n9","s9","s10","s11","s12"]},
-{name:"Ataxic",key:"Ataxic",desc:"Coordination, timing, force, and prosodic pattern",ids:["n13","s13","s14","s15","s16"]},
-{name:"Hypokinetic",key:"Hypokinetic",desc:"Reduced movement amplitude / speed and parkinsonian pattern",ids:["n10","n11","n12","s17","s18","s19","s20"]},
-{name:"Hyperkinetic",key:"Hyperkinetic",desc:"Involuntary movement-related, variable speech pattern",ids:["n14","s21","s22","s23","s24","s25","s26","s27"]}
+{name:"Flaccid",key:"Flaccid",desc:"Lower motor neuron / neuromuscular weakness pattern",ids:["n1","n2","n3","n4","n15","s1","s2","s3","s4","s33"]},
+{name:"Spastic",key:"Spastic",desc:"Bilateral upper motor neuron pattern",ids:["n5","n6","n7","n16","s5","s6","s7","s8","s34"]},
+{name:"Unilateral upper motor neuron (UUMN)",key:"UUMN",desc:"Predominantly unilateral articulatory weakness pattern",ids:["n8","n9","n17","s9","s10","s11","s12","s35"]},
+{name:"Ataxic",key:"Ataxic",desc:"Coordination, timing, force, and prosodic pattern",ids:["n13","n19","s13","s14","s15","s16","s36"]},
+{name:"Hypokinetic",key:"Hypokinetic",desc:"Reduced movement amplitude / speed and parkinsonian pattern",ids:["n10","n11","n12","n18","s17","s18","s19","s20","s37","s38","s39"]},
+{name:"Hyperkinetic",key:"Hyperkinetic",desc:"Involuntary movement-related, variable speech pattern",ids:["n14","n20","s21","s22","s23","s24","s25","s26","s27","s40"]}
 ];
 const allItems=[...neuro.map(x=>({id:x[0],label:x[1],domain:"Neuromotor",tag:x[2]})),...speech.map(x=>({id:x[0],label:x[1],domain:"Speech",tag:x[2]}))];
 const el=id=>document.getElementById(id);
