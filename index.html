@@ -43,6 +43,8 @@ footer{color:var(--muted);font-size:.85rem;padding:8px 2px}.hidden{display:none!
 .patient-only{display:none}
 html[lang="hi"] .patient-only.hi{display:inline}
 html[lang="pa"] .patient-only.pa{display:inline}
+html[lang="pa"] .patient-only.en{display:inline}
+html[lang="pa"] .patient-question .patient-only.en{display:none}
 html:not([lang="hi"]):not([lang="pa"]) .patient-only.en{display:inline}
 html[lang="hi"] .patient-lang.hi{display:block}
 html[lang="pa"] .patient-lang.pa{display:block}
@@ -62,6 +64,7 @@ body.patient-mode #modeBar{margin-bottom:16px}
 <div class="patient-intro">
 <div class="patient-lang en">Please answer these questions yourself. There are no right or wrong answers. Think about your usual speech over the <strong>last two weeks</strong>. Choose the answer that best describes your experience. If you are unsure, choose “Not sure”. You may ask someone to read the questions aloud, but the answers should reflect your own experience.</div>
 <div class="patient-lang hi">कृपया इन प्रश्नों के उत्तर स्वयं दें। इसमें कोई सही या गलत उत्तर नहीं है। पिछले <strong>दो सप्ताह</strong> के दौरान अपनी सामान्य बोलचाल को ध्यान में रखें। अपने अनुभव के अनुसार सबसे उपयुक्त उत्तर चुनें। यदि आप निश्चित नहीं हैं, तो “पता नहीं” चुनें। कोई व्यक्ति प्रश्न पढ़ने में आपकी मदद कर सकता है, लेकिन उत्तर आपके अपने अनुभव पर आधारित होने चाहिए।</div>
+<div class="patient-lang pa">ਕਿਰਪਾ ਕਰਕੇ ਇਨ੍ਹਾਂ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਖੁਦ ਦਿਓ। ਕੋਈ ਵੀ ਜਵਾਬ ਸਹੀ ਜਾਂ ਗਲਤ ਨਹੀਂ ਹੈ। ਪਿਛਲੇ <strong>ਦੋ ਹਫ਼ਤਿਆਂ</strong> ਦੌਰਾਨ ਆਪਣੀ ਆਮ ਬੋਲੀ ਬਾਰੇ ਸੋਚੋ। ਉਹ ਜਵਾਬ ਚੁਣੋ ਜੋ ਤੁਹਾਡੇ ਤਜਰਬੇ ਨੂੰ ਸਭ ਤੋਂ ਵਧੀਆ ਦਰਸਾਉਂਦਾ ਹੈ। ਜੇ ਯਕੀਨ ਨਾ ਹੋਵੇ ਤਾਂ “ਪਤਾ ਨਹੀਂ” ਚੁਣੋ। ਕੋਈ ਵਿਅਕਤੀ ਸਵਾਲ ਪੜ੍ਹਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹੈ, ਪਰ ਜਵਾਬ ਤੁਹਾਡੇ ਆਪਣੇ ਤਜਰਬੇ ਅਨੁਸਾਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।</div>
 </div>
 <div class="grid">
 <div class="field"><label><span class="patient-only en">Patient code / ID (optional)</span><span class="patient-only hi">रोगी कोड / पहचान संख्या (वैकल्पिक)</span></label><input id="pPatientId" autocomplete="off"></div>
