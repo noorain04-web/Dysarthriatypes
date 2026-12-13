@@ -23,10 +23,10 @@ details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin
 footer{color:var(--muted);font-size:.85rem;padding:8px 2px}.hidden{display:none!important}
 @media(max-width:700px){.grid,.results{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.card{padding:14px}.item{padding:14px 0}header{padding:24px 16px}}
 @media print{body{background:#fff}header{background:#fff;color:#000;padding:0 0 15px}header p{color:#333}.card{box-shadow:none;break-inside:avoid}.actions,.no-print{display:none!important}main{padding:0}.item{break-inside:avoid}}
-</style>
+\n.brandline{display:flex;align-items:center;gap:10px;margin-bottom:18px}.brandmark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ffffff20;border:1px solid #ffffff50;font-weight:800;letter-spacing:-.04em}.brandmeta{font-size:.72rem;letter-spacing:.14em;font-weight:750;color:#d6e8ef}.header-status{margin-left:auto;border:1px solid #ffffff55;border-radius:999px;padding:4px 10px;font-size:.72rem;color:#e5f0f5}.header-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.header-points span{font-size:.78rem;color:#f0f7fa;border:1px solid #ffffff45;background:#ffffff12;padding:5px 10px;border-radius:999px}.card{border-radius:16px;box-shadow:0 5px 20px #16344a0b}.card h2{letter-spacing:-.015em}.btn{transition:transform .15s ease,box-shadow .15s ease}.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px #123b5522}.btn:focus-visible,.lang-switch button:focus-visible,.patient-options label:focus-within{outline:3px solid #76b9d1;outline-offset:2px}.patient-intro{border-radius:12px}.patient-question{padding:16px 0}.patient-question p{line-height:1.55}.patient-options label{transition:border-color .15s ease,background .15s ease}.patient-options label:has(input:checked){border-color:#2e7894;background:#edf6f9}.patient-pager{border:1px solid var(--line);background:#f8fbfc;border-radius:13px;padding:14px;margin:12px 0 18px}.patient-pager-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.patient-step-label{font-weight:750;color:var(--blue)}.patient-progress{height:7px;background:#e1eaf0;border-radius:99px;overflow:hidden;margin:11px 0}.patient-progress-fill{height:100%;width:0;background:#287b98;transition:width .2s ease}.patient-step-dots{display:flex;gap:6px;flex-wrap:wrap}.patient-step-dot{height:7px;flex:1;min-width:22px;border-radius:99px;background:#dce6eb}.patient-step-dot.active{background:#287b98}.patient-pager-actions{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.patient-pager-actions button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.patient-question[hidden]{display:none!important}.patient-review-hint{font-size:.82rem;color:var(--muted)}.lang-switch{margin-top:18px}.lang-switch button{border-color:#ffffff60;background:#ffffff12;color:#fff}.lang-switch button[aria-pressed="true"]{background:#fff;color:#174f70;border-color:#fff}@media(max-width:700px){.brandline{gap:7px}.brandmeta{font-size:.62rem}.header-status{font-size:.65rem;padding:3px 7px}.header-points{gap:6px}.header-points span{font-size:.7rem}.patient-pager{padding:12px}}\n</style>
 </head>
 <body>
-<header><div class="wrap"><h1>Dysarthria Differential Assessment</h1><p>Structured clinician-administered checklist for documenting motor-speech findings and comparing clinical profiles across dysarthria subtypes.</p></div></header>
+<header><div class="wrap"><div class="brandline"><span class="brandmark">DA</span><span class="brandmeta">MOTOR SPEECH CLINICAL WORKSPACE</span><span class="header-status">Assessment prototype</span></div><h1>Dysarthria Differential Assessment</h1><p>Structured patient-reported screening and clinician-led motor-speech assessment in one workspace.</p><div class="header-points"><span>Patient screening</span><span>Clinical examination</span><span>Differential profile</span></div></div></header>
 <main>\n
 <style>
 #modeBar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -81,7 +81,7 @@ body.patient-mode #modeBar{margin-bottom:16px}
 </select></div>
 </div>
 <h3><span class="patient-only en">Please choose one answer for each question</span><span class="patient-only hi">कृपया प्रत्येक प्रश्न के लिए एक उत्तर चुनें</span></h3>
-<div id="patientQuestions"></div>
+<div id="patientQuestions"></div><div id="patientPager" class="patient-pager no-print" aria-label="Questionnaire progress"><div class="patient-pager-top"><span id="patientStepLabel" class="patient-step-label">Section 1 of 4 · Everyday impact and history</span><span id="patientAnswerCount" class="patient-review-hint">0 of 52 answered</span></div><div class="patient-progress" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="patientProgressFill" class="patient-progress-fill"></div></div><div id="patientStepDots" class="patient-step-dots" aria-hidden="true"></div><div class="patient-pager-actions"><button type="button" id="patientPrev" class="btn secondary" disabled>Previous</button><button type="button" id="patientNext" class="btn">Next section</button></div></div>
 <div id="patientScreenResults" class="card hidden"><h3><span class="patient-only en">Preliminary predicted symptom-pattern profile</span><span class="patient-only hi">प्रारंभिक अनुमानित लक्षण-पैटर्न प्रोफाइल</span></h3><p class="muted"><span class="patient-only en"><strong>Results show reported symptom features within each pattern group.</strong> They are not probabilities, diagnostic scores or a ranking of likely diagnoses.</span><span class="patient-only hi"><strong>परिणाम प्रत्येक पैटर्न समूह में बताए गए लक्षणों को दिखाते हैं।</strong> ये संभावनाएँ, निदान स्कोर या संभावित निदानों की रैंकिंग नहीं हैं।</span><span class="patient-only pa"><strong>ਨਤੀਜੇ ਹਰ ਪੈਟਰਨ ਸਮੂਹ ਵਿੱਚ ਦੱਸੇ ਲੱਛਣ ਦਿਖਾਉਂਦੇ ਹਨ।</strong> ਇਹ ਸੰਭਾਵਨਾਵਾਂ, ਨਿਦਾਨ ਸਕੋਰ ਜਾਂ ਸੰਭਾਵੀ ਨਿਦਾਨਾਂ ਦੀ ਦਰਜਾਬੰਦੀ ਨਹੀਂ ਹਨ।</span></p><div id="patientProfileResults" class="results"></div><p id="patientModelSummary" class="muted"></p><p class="muted"><strong>Important:</strong> Patient report cannot establish muscle tone, reflexes, neurological signs, lesion location, or dysarthria subtype. Confirm the pattern through clinician assessment, speech tasks and neurological examination. Several profiles may overlap.</p></div><div class="field" style="margin-top:12px"><label><span class="patient-only en">When did you first notice a change in your speech or voice? (optional)</span><span class="patient-only hi">आपने अपनी वाणी या आवाज़ में बदलाव पहली बार कब महसूस किया? (वैकल्पिक)</span></label><textarea id="pOnset" placeholder=" "></textarea></div>
 <div class="field" style="margin-top:12px"><label><span class="patient-only en">Is there anything else you would like the clinician to know?</span><span class="patient-only hi">क्या आप चिकित्सक को कोई और बात बताना चाहते हैं?</span></label><textarea id="pOther"></textarea></div>
 <div class="actions no-print">
@@ -501,6 +501,31 @@ patientItems.forEach(([id,en,hi],index)=>{
  answers.forEach(([a,b])=>{const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name=id;input.value=a;label.append(input);const span=document.createElement("span");span.innerHTML='<span class="patient-only en"></span><span class="patient-only hi"></span><span class="patient-only pa"></span>';span.querySelector(".en").textContent=a;span.querySelector(".hi").textContent=b;span.querySelector(".pa").textContent=({"Never":"ਕਦੇ ਨਹੀਂ","Rarely":"ਕਦੇ-ਕਦਾਈਂ","Sometimes":"ਕਦੇ-ਕਦੇ","Often":"ਅਕਸਰ","Almost always":"ਲਗਭਗ ਹਮੇਸ਼ਾ","Not sure":"ਪਤਾ ਨਹੀਂ","Not applicable":"ਲਾਗੂ ਨਹੀਂ"})[a];label.append(span);opts.append(label)});
  box.append(opts);qroot.append(box);
 });
+const PATIENT_STEPS=[
+{name:"Everyday impact and history",ids:["p1","p9","p22","p23","p24"]},
+{name:"Voice, breathing and resonance",ids:["p2","p3","p4","p5","p6","p7","p13","p14","p19","p20","p21","p25","p26","p27","p28","p33","p35","p41","p42","p48","p51"]},
+{name:"Speech clarity, rhythm and rate",ids:["p10","p11","p12","p15","p16","p29","p30","p31","p36","p38","p39","p43"]},
+{name:"Movement, strength and control",ids:["p8","p17","p18","p32","p34","p37","p40","p44","p45","p46","p47","p49","p50","p52"]}
+];
+let patientStepIndex=0;
+function updatePatientPager(){
+ const step=PATIENT_STEPS[patientStepIndex],all=patientItems.length,answered=patientItems.filter(([id])=>document.querySelector('input[name="'+id+'"]:checked')).length;
+ document.querySelectorAll(".patient-question").forEach(box=>{box.hidden=!step.ids.includes(box.dataset.patientId);});
+ document.getElementById("patientStepLabel").textContent="Section "+(patientStepIndex+1)+" of "+PATIENT_STEPS.length+" · "+step.name;
+ document.getElementById("patientAnswerCount").textContent=answered+" of "+all+" answered";
+ const pct=Math.round((patientStepIndex+1)/PATIENT_STEPS.length*100);
+ document.getElementById("patientProgressFill").style.width=pct+"%";
+ document.querySelector(".patient-progress").setAttribute("aria-valuenow",String(pct));
+ const dots=document.getElementById("patientStepDots");dots.innerHTML="";
+ PATIENT_STEPS.forEach((s,i)=>{const dot=document.createElement("span");dot.className="patient-step-dot"+(i===patientStepIndex?" active":"");dots.append(dot);});
+ document.getElementById("patientPrev").disabled=patientStepIndex===0;
+ const next=document.getElementById("patientNext");
+ next.textContent=patientStepIndex===PATIENT_STEPS.length-1?"Review answers":"Next section";
+}
+document.getElementById("patientPrev").addEventListener("click",()=>{if(patientStepIndex>0){patientStepIndex--;updatePatientPager();document.getElementById("patientPager").scrollIntoView({behavior:"smooth",block:"start"});}});
+document.getElementById("patientNext").addEventListener("click",()=>{if(patientStepIndex<PATIENT_STEPS.length-1){patientStepIndex++;updatePatientPager();document.getElementById("patientPager").scrollIntoView({behavior:"smooth",block:"start"});}else{review();}});
+document.getElementById("patientQuestions").addEventListener("change",e=>{if(e.target.matches('input[type="radio"]')){const n=patientItems.filter(([id])=>document.querySelector('input[name="'+id+'"]:checked')).length;document.getElementById("patientAnswerCount").textContent=n+" of "+patientItems.length+" answered";}});
+updatePatientPager();
 const get=id=>document.getElementById(id).value;
 const PATIENT_PATTERN_ITEMS={
 Flaccid:["p2","p3","p4","p5","p25","p26","p51","p52"],
@@ -517,6 +542,7 @@ function predictPatientProfiles(responses){
  const profiles=Object.entries(PATIENT_PATTERN_ITEMS).map(([subtype,ids])=>{
   const assessed=ids.filter(id=>byId[id]&&Number.isFinite(byId[id].score));
   const positive=assessed.filter(id=>byId[id].score>=2);
+  return {subtype,answeredMappedItems:assessed.length,totalMappedItems:ids.length,reportedFeatures:positive.length,positiveFeatureIds:positive};
   return {subtype,answeredMappedItems:assessed.length,totalMappedItems:ids.length,reportedFeatures:positive.length,positiveFeatureIds:positive};
  });
  const multiPatternGroups=profiles.filter(p=>p.answeredMappedItems>=PATIENT_PREDICTION_MODEL.minimumAnsweredPerPattern&&p.reportedFeatures>=2).map(p=>p.subtype);
